@@ -18,7 +18,8 @@
     "@react-navigation/native": "^6.1.9",
     "@react-navigation/stack": "^6.3.20",
     "react-native-vision-camera": "^3.6.17",
-    "react-native-image-manipulator": "^1.3.0",
+    "expo": "~50.0.0",
+    "expo-image-manipulator": "~11.8.0",
     "react-native-pdf-lib": "^1.0.0",
     "react-native-fs": "^2.20.0",
     "axios": "^1.6.2",
@@ -50,5 +51,14 @@
   },
   "engines": {
     "node": ">=18"
+  },
+  "jest": {
+    "preset": "react-native",
+    "setupFiles": [
+      "./jest.setup.js"
+    ],
+    "transformIgnorePatterns": [
+      "node_modules/(?!(jest-)?react-native|@react-native|@react-native-community|@react-navigation|expo-image-manipulator|react-native-vision-camera|react-native-reanimated|react-native-pdf-lib|react-native-safe-area-context|react-native-gesture-handler|react-native-screens)"
+    ]
   }
 }

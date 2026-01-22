@@ -12,7 +12,7 @@ import {
 import { Camera, useCameraDevices } from 'react-native-vision-camera';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { RouteProp } from '@react-navigation/native';
-import ImageManipulator from 'react-native-image-manipulator';
+import { manipulateAsync, SaveFormat } from 'expo-image-manipulator';
 import uuid from 'react-native-uuid';
 import { RootStackParamList } from '../navigation/AppNavigator';
 import { ContainerData, ImageData } from '../types';
@@ -69,10 +69,10 @@ const CameraScreen: React.FC<Props> = ({ navigation, route }) => {
       const currentImage = images[imageIndex];
       const newRotation = (currentImage.rotation + 90) % 360;
 
-      const manipulatedImage = await ImageManipulator.manipulate(
+      const manipulatedImage = await manipulateAsync(
         currentImage.uri,
         [{ rotate: 90 }],
-        { compress: 0.8, format: 'JPEG' }
+        { compress: 0.8, format: SaveFormat.JPEG }
       );
 
       const updatedImages = [...images];
